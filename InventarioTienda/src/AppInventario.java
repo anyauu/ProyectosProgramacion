@@ -50,6 +50,8 @@ public class AppInventario {
                     System.out.println("Introduce la cantidad: ");
                     int cantidad = entrada.nextInt();
 
+                    inventario.add(new Producto(codigo, nombre, precio, cantidad));
+
                     break;
                 case 3:
 
