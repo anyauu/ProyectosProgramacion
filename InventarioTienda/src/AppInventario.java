@@ -9,7 +9,7 @@ public class AppInventario {
 
         inventario.add(new Producto("P001", "Teclado", 19.99, 12));
         inventario.add(new Producto("P002", "Ratón", 12.50, 20));
-        inventario.add(new Producto("P003", "Monitor", 149.99, 5));
+        inventario.add(new Producto("P003", "Monitor", 149.99, 6));
 
         int opcion = 0;
         do {
