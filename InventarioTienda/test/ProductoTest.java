@@ -1,7 +1,7 @@
 import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertArrayEquals;
 
-public class RankingTest {
+public class ProductoTest {
 
     @Test
     void ordenaDeMayorAMenor() {
