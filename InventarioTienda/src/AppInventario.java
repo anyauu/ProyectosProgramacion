@@ -31,9 +31,24 @@ public class AppInventario {
 
             switch (opcion) {
                 case 1:
-                
+                    System.out.println("\n--- Lista de productos ---");
+                    for (Producto p : inventario) {
+                        System.out.println(p);
+                    }
                     break;
                 case 2:
+                    System.out.println("\n--- Añadir producto ---");
+                    System.out.println("Introduce el codigo: ");
+                    String codigo = entrada.next();
+
+                    System.out.println("Introduce el nombre: ");
+                    String nombre = entrada.next();
+
+                    System.out.println("Introduce el precio: ");
+                    int precio = entrada.nextInt();
+
+                    System.out.println("Introduce la cantidad: ");
+                    int cantidad = entrada.nextInt();
 
                     break;
                 case 3:
