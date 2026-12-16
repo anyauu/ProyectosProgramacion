@@ -1,5 +1,61 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 public class AppInventario {
-    public static void main(String[] args) throws Exception {
-        System.out.println("Hello, World!");
+    public static void main(String[] args) {
+        Scanner entrada = new Scanner(System.in);
+
+        ArrayList<Producto> inventario = new ArrayList<>();
+
+        inventario.add(new Producto("P001", "Teclado", 19.99, 12));
+        inventario.add(new Producto("P002", "Ratón", 12.50, 20));
+        inventario.add(new Producto("P003", "Monitor", 149.99, 5));
+
+        int opcion = 0;
+        do {
+            System.out.println("=====Inventario Tienda====");
+            System.out.println("1. Listar productos\r\n" + //
+                    "2. Añadir producto\r\n" + //
+                    "3. Vender unidades\r\n" + //
+                    "4. Reponer stock\r\n" + //
+                    "5. Aplicar descuento\r\n" + //
+                    "6. Valor total del inventario\r\n" + //
+                    "0. Salir");
+
+            opcion = entrada.nextInt();
+
+            if (opcion > 6 || opcion < 0) {
+                System.out.println("Opcion no valida");
+                System.out.println("");
+            }
+
+            switch (opcion) {
+                case 1:
+                
+                    break;
+                case 2:
+
+                    break;
+                case 3:
+
+                    break;
+                case 4:
+
+                    break;
+                case 5:
+
+                    break;
+                case 6:
+
+                    break;
+                case 0:
+
+                    break;
+                default:
+                    break;
+            }
+
+        } while (opcion != 0);
+        entrada.close();
     }
 }
