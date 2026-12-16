@@ -42,11 +42,32 @@ public class Producto {
         return true;
     }
 
-    public boolean vender(int cantidad)
-    {
-        if (cantidad < 0 || )
+    public boolean vender(int cantidad) {
+        if (cantidad < 0 || cantidad > stock)
             return false;
+        stock -= cantidad;
+        return true;
+    }
+
+    public boolean aplicarDescuento(double porcentaje) {
+        if (porcentaje < 0 || porcentaje > 100)
+            return false;
+        precio -= precio * (porcentaje / 100);
 
         return true;
     }
+
+    public boolean hayStock() {
+        return stock > 0;
+    }
+
+    public double calcularValorStock() {
+        return precio * stock;
+    }
+
+    @Override
+    public String toString() {
+        System.out.println(cod + " - " + nombre + " - " + precio + " - " + stock + ".");
+    }
+
 }
