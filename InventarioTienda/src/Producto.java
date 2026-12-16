@@ -67,7 +67,7 @@ public class Producto {
 
     @Override
     public String toString() {
-        System.out.println(cod + " - " + nombre + " - " + precio + " - " + stock + ".");
+        return (codigo + " - " + nombre + " - " + precio + " - " + stock + ".");
     }
 
 }
