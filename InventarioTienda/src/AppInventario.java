@@ -45,16 +45,40 @@ public class AppInventario {
                     String nombre = entrada.next();
 
                     System.out.println("Introduce el precio: ");
-                    int precio = entrada.nextInt();
+                    double precio = entrada.nextDouble();
 
                     System.out.println("Introduce la cantidad: ");
-                    int cantidad = entrada.nextInt();
+                    int stock = entrada.nextInt();
+                    entrada.nextLine();
 
-                    inventario.add(new Producto(codigo, nombre, precio, cantidad));
-
+                    inventario.add(new Producto(codigo, nombre, precio, stock));
+                    System.out.println("Producto añadido correctamente");
                     break;
                 case 3:
+                    System.out.print("Introduce el código del producto: ");
+                    String codigoVenta = entrada.nextLine();
 
+                    Producto encontrado = null;
+                    for (Producto p : inventario) {
+                        if (p.getCodigo().equalsIgnoreCase(codigoVenta)) {
+                            encontrado = p;
+                            break;
+                        }
+                    }
+
+                    if (encontrado != null) {
+                        System.out.print("Introduce la cantidad a vender: ");
+                        int cantidad = entrada.nextInt();
+                        entrada.nextLine(); 
+
+                        if (encontrado.vender(cantidad)) {
+                            System.out.println("Operación realizada.");
+                        } else {
+                            System.out.println("Error: cantidad inválida o stock insuficiente.");
+                        }
+                    } else {
+                        System.out.println("Producto no encontrado.");
+                    }
                     break;
                 case 4:
 
