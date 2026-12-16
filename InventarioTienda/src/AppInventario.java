@@ -23,6 +23,7 @@ public class AppInventario {
                     "0. Salir");
 
             opcion = entrada.nextInt();
+            entrada.nextLine();
 
             if (opcion > 6 || opcion < 0) {
                 System.out.println("Opcion no valida");
@@ -35,14 +36,15 @@ public class AppInventario {
                     for (Producto p : inventario) {
                         System.out.println(p);
                     }
+
                     break;
                 case 2:
                     System.out.println("\n--- Añadir producto ---");
                     System.out.println("Introduce el codigo: ");
-                    String codigo = entrada.next();
+                    String codigo = entrada.nextLine();
 
                     System.out.println("Introduce el nombre: ");
-                    String nombre = entrada.next();
+                    String nombre = entrada.nextLine();
 
                     System.out.println("Introduce el precio: ");
                     double precio = entrada.nextDouble();
@@ -54,40 +56,95 @@ public class AppInventario {
                     inventario.add(new Producto(codigo, nombre, precio, stock));
                     System.out.println("Producto añadido correctamente");
                     break;
+
                 case 3:
                     System.out.print("Introduce el código del producto: ");
                     String codigoVenta = entrada.nextLine();
 
-                    Producto encontrado = null;
+                    boolean encontrado = false;
+
                     for (Producto p : inventario) {
                         if (p.getCodigo().equalsIgnoreCase(codigoVenta)) {
-                            encontrado = p;
+                            encontrado = true;
+
+                            System.out.print("Introduce la cantidad a vender: ");
+                            int cantidad = entrada.nextInt();
+                            entrada.nextLine();
+
+                            if (p.vender(cantidad)) {
+                                System.out.println("Operación realizada.");
+                            } else {
+                                System.out.println("Error: cantidad invalida o stock insuficiente");
+                            }
                             break;
                         }
                     }
 
-                    if (encontrado != null) {
-                        System.out.print("Introduce la cantidad a vender: ");
-                        int cantidad = entrada.nextInt();
-                        entrada.nextLine(); 
-
-                        if (encontrado.vender(cantidad)) {
-                            System.out.println("Operación realizada.");
-                        } else {
-                            System.out.println("Error: cantidad inválida o stock insuficiente.");
-                        }
-                    } else {
+                    if (!encontrado) {
                         System.out.println("Producto no encontrado.");
                     }
                     break;
                 case 4:
+                    System.out.print("Introduce el código del producto: ");
+                    String codigoReponer = entrada.nextLine();
 
+                    boolean encontradoReponer = false;
+
+                    for (Producto p : inventario) {
+                        if (p.getCodigo().equalsIgnoreCase(codigoReponer)) {
+                            encontradoReponer = true;
+
+                            System.out.print("Introduce la cantidad a reponer: ");
+                            int cantidad = entrada.nextInt();
+                            entrada.nextLine();
+
+                            if (p.reponer(cantidad)) {
+                                System.out.println("Operación realizada.");
+                            } else {
+                                System.out.println("Error: la cantidad debe ser mayor que 0");
+                            }
+                            break;
+                        }
+                    }
+
+                    if (!encontradoReponer) {
+                        System.out.println("Producto no encontrado.");
+                    }
                     break;
-                case 5:
 
+                case 5:
+                    System.out.print("Introduce el código del producto: ");
+                    String codigoDescuento = entrada.nextLine();
+
+                    boolean encontradoDescuento = false;
+
+                    for (Producto p : inventario) {
+                        if (p.getCodigo().equalsIgnoreCase(codigoDescuento)) {
+                            encontradoDescuento = true;
+
+                            System.out.print("Introduce el porcentaje de descuento (0-100): ");
+                            double porcentaje = entrada.nextDouble();
+                            entrada.nextLine();
+
+                            if (p.aplicarDescuento(porcentaje)) {
+                                System.out.println("Operación realizada.");
+                            } else {
+                                System.out.println("Error: el descuento debe estar entre 0 y 100");
+                            }
+                            break;
+                        }
+                    }
+
+                    if (!encontradoDescuento) {
+                        System.out.println("Producto no encontrado.");
+                    }
                     break;
                 case 6:
-
+                    double total = 0;
+                    for (Producto p : inventario) {
+                        total += p.calcularValorStock();
+                    }
+                    System.out.println("Valor total del inventario: " + total + "$");
                     break;
                 case 0:
 
