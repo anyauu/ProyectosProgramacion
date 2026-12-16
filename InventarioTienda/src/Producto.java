@@ -44,7 +44,7 @@ public class Producto {
 
     public boolean vender(int cantidad)
     {
-        if (cantidad < 0 ||)
+        if (cantidad < 0 || )
             return false;
 
         return true;
