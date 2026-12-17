@@ -1,3 +1,5 @@
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import org.junit.jupiter.api.Test;
 import static org.junit.Assert.assertArrayEquals;
 
@@ -6,37 +8,37 @@ public class ProductoTest {
     @Test
     void constuctorDatosCorrectos() {
         Producto producto123 = new Producto("P123", "Camisa", 20, 100);
-        assertEquals("P123", Producto.getCodigo());
-        assertEquals("Camisa", Producto.getNombre());
-        assertEquals(20, Producto.getPrecio());
-        assertEquals(100, Producto.getStock());
+        assertEquals("P123", producto123.getCodigo());
+        assertEquals("Camisa", producto123.getNombre());
+        assertEquals(20, producto123.getPrecio());
+        assertEquals(100, producto123.getStock());
     }
 
     @Test
     void constructorPrecioNegativo() {
         Producto producto123 = new Producto("P123", "Camisa", -20, 100);
-        assertEquals("P123", Producto.getCodigo());
-        assertEquals("Camisa", Producto.getNombre());
-        assertEquals(-20, Producto.getPrecio());
-        assertEquals(100, Producto.getStock());
+        assertEquals("P123", producto123.getCodigo());
+        assertEquals("Camisa", producto123.getNombre());
+        assertEquals(-20, producto123.getPrecio());
+        assertEquals(100, producto123.getStock());
     }
 
     @Test
     void constuctorStockNegativo() {
         Producto producto123 = new Producto("P123", "Camisa", 20, -100);
-        assertEquals("P123", Producto.getCodigo());
-        assertEquals("Camisa", Producto.getNombre());
-        assertEquals(20, Producto.getPrecio());
-        assertEquals(-100, Producto.getStock());
+        assertEquals("P123", producto123.getCodigo());
+        assertEquals("Camisa", producto123.getNombre());
+        assertEquals(20, producto123.getPrecio());
+        assertEquals(-100, producto123.getStock());
     }
 
     @Test
     void constuctorNombreVacio() {
         Producto producto123 = new Producto("P001", "", 20, 100);
-        assertEquals("P123", Producto.getCodigo());
-        assertEquals("", Producto.getNombre());
-        assertEquals(20, Producto.getPrecio());
-        assertEquals(100, Producto.getStock());
+        assertEquals("P123", producto123.getCodigo());
+        assertEquals("", producto123.getNombre());
+        assertEquals(20, producto123.getPrecio());
+        assertEquals(100, producto123.getStock());
     }
 
     @Test
@@ -122,22 +124,6 @@ public class ProductoTest {
     @Test
     void calcularValorStock() {
 
-    }
-
-}
-
-public class Producto {
-
-    private String codigo;
-    private String nombre;
-    private double precio;
-    private int stock;
-
-    public Producto(String codigo, String nombre, double precio, int stock) {
-        this.codigo = codigo;
-        this.nombre = nombre;
-        this.precio = precio;
-        this.stock = stock;
     }
 
 }
