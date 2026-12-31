@@ -1,129 +1,195 @@
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Test;
-import static org.junit.Assert.assertArrayEquals;
 
 public class ProductoTest {
 
     @Test
-    void constuctorDatosCorrectos() {
-        Producto producto123 = new Producto("P123", "Camisa", 20, 100);
-        assertEquals("P123", producto123.getCodigo());
-        assertEquals("Camisa", producto123.getNombre());
-        assertEquals(20, producto123.getPrecio());
-        assertEquals(100, producto123.getStock());
+    void constructorDatosCorrectos() {
+        Producto producto = new Producto("P123", "Camisa", 20, 100);
+
+        assertEquals("P123", producto.getCodigo());
+        assertEquals("Camisa", producto.getNombre());
+        assertEquals(20, producto.getPrecio());
+        assertEquals(100, producto.getStock());
     }
 
     @Test
     void constructorPrecioNegativo() {
-        Producto producto123 = new Producto("P123", "Camisa", -20, 100);
-        assertEquals("P123", producto123.getCodigo());
-        assertEquals("Camisa", producto123.getNombre());
-        assertEquals(-20, producto123.getPrecio());
-        assertEquals(100, producto123.getStock());
+        Producto producto = new Producto("P123", "Camisa", -20, 100);
+
+        assertEquals("P123", producto.getCodigo());
+        assertEquals("Camisa", producto.getNombre());
+        assertEquals(-20, producto.getPrecio());
+        assertEquals(100, producto.getStock());
     }
 
     @Test
-    void constuctorStockNegativo() {
-        Producto producto123 = new Producto("P123", "Camisa", 20, -100);
-        assertEquals("P123", producto123.getCodigo());
-        assertEquals("Camisa", producto123.getNombre());
-        assertEquals(20, producto123.getPrecio());
-        assertEquals(-100, producto123.getStock());
+    void constructorStockNegativo() {
+        Producto producto = new Producto("P123", "Camisa", 20, -100);
+
+        assertEquals("P123", producto.getCodigo());
+        assertEquals("Camisa", producto.getNombre());
+        assertEquals(20, producto.getPrecio());
+        assertEquals(-100, producto.getStock());
     }
 
     @Test
-    void constuctorNombreVacio() {
-        Producto producto123 = new Producto("P001", "", 20, 100);
-        assertEquals("P123", producto123.getCodigo());
-        assertEquals("", producto123.getNombre());
-        assertEquals(20, producto123.getPrecio());
-        assertEquals(100, producto123.getStock());
+    void constructorNombreVacio() {
+        Producto producto = new Producto("P001", "", 20, 100);
+
+        assertEquals("P001", producto.getCodigo());
+        assertEquals("", producto.getNombre());
+        assertEquals(20, producto.getPrecio());
+        assertEquals(100, producto.getStock());
     }
 
     @Test
-    void VentaNormal() {
+    void ventaNormal() {
+        Producto producto = new Producto("P123", "Camisa", 20, 100);
 
+        producto.vender(5);
+
+        assertEquals(95, producto.getStock());
     }
 
     @Test
     void ventaTotalStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 100);
 
+        producto.vender(100);
+
+        assertEquals(0, producto.getStock());
     }
 
     @Test
-    void venderMas() {
+    void venderMasQueElStockNoCambiaElStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.vender(11);
+
+        assertEquals(10, producto.getStock());
     }
 
     @Test
-    void venderCantidad0() {
+    void venderCantidadCeroNoCambiaElStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.vender(0);
+
+        assertEquals(10, producto.getStock());
     }
 
     @Test
-    void venderNegativa() {
+    void venderCantidadNegativaNoCambiaElStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.vender(-3);
+
+        assertEquals(10, producto.getStock());
     }
 
     @Test
     void reponerNormal() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.reponer(5);
+
+        assertEquals(15, producto.getStock());
     }
 
     @Test
-    void reponerCantidad0() {
+    void reponerCantidadCeroNoCambiaElStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.reponer(0);
+
+        assertEquals(10, producto.getStock());
     }
 
     @Test
-    void reponerNegativo() {
+    void reponerCantidadNegativaNoCambiaElStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.reponer(-5);
+
+        assertEquals(10, producto.getStock());
     }
 
     @Test
     void precioValido() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.setPrecio(35);
+
+        assertEquals(35, producto.getPrecio());
     }
 
     @Test
-    void precio0() {
+    void precioCero() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.setPrecio(0);
+
+        assertEquals(0, producto.getPrecio());
     }
 
     @Test
-    void descuento25De20() {
+    void descuentoDelVeinticincoPorCiento() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.aplicarDescuento(25);
+
+        assertEquals(15, producto.getPrecio());
     }
 
     @Test
-    void descuento0() {
+    void descuentoCeroNoCambiaElPrecio() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.aplicarDescuento(0);
+
+        assertEquals(20, producto.getPrecio());
     }
 
     @Test
-    void descuento100() {
+    void descuentoCienPorCiento() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.aplicarDescuento(100);
+
+        assertEquals(0, producto.getPrecio());
     }
 
     @Test
-    void porcentajeFueraRango() {
+    void porcentajeFueraDeRangoNoCambiaElPrecio() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        producto.aplicarDescuento(120);
+
+        assertEquals(20, producto.getPrecio());
     }
 
     @Test
-    void hayStock0() {
+    void hayStockConStockCero() {
+        Producto producto = new Producto("P123", "Camisa", 20, 0);
 
+        assertFalse(producto.hayStock());
     }
 
     @Test
-    void hayStock1() {
+    void hayStockConStockPositivo() {
+        Producto producto = new Producto("P123", "Camisa", 20, 1);
 
+        assertTrue(producto.hayStock());
     }
 
     @Test
     void calcularValorStock() {
+        Producto producto = new Producto("P123", "Camisa", 20, 10);
 
+        assertEquals(200, producto.calcularValorStock());
     }
-
 }
